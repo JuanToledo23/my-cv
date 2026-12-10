@@ -2,21 +2,58 @@ export type Locale = "en" | "es";
 
 export type Link = { label: string; href: string };
 export type Media = { src: string; alt: string };
+/** A raster image with its intrinsic size, for next/image. */
+export type Shot = Media & { width: number; height: number };
 
-export type Case = {
-  slug: string;
-  title: string;
-  meta: string;
+/** Problem / built / time / result text shown inside a <details>. */
+export type CaseDetails = {
   problem: string;
   built: string;
   time: string;
   result: string;
-  stack: string;
-  links?: Link[];
-  media?: Media;
 };
 
-export type InquiryType = "senior" | "founding" | "product" | "other";
+/** A feature story in the Recognition section. */
+export type Story = {
+  slug: string;
+  tag: string;
+  title: string;
+  /** One plain-language sentence, set large (fills with ink on scroll). */
+  statement: string;
+  body: string;
+  facts: string[];
+  links: Link[];
+  image?: Shot;
+};
+
+/** A production system: private, so it is shown typographically. */
+export type ProductionCase = {
+  slug: string;
+  /** When absent, the meta line is the heading. */
+  title?: string;
+  meta: string;
+  statement: string;
+  /** A figure that counts from `from` to `to` (e.g. 30 → 8 min). */
+  figure?: { from: number; to: number; unit: string };
+  facts?: string[];
+  details?: CaseDetails;
+  stack: string;
+};
+
+/** A row in the own-projects list. */
+export type Project = {
+  slug: string;
+  title: string;
+  year: string;
+  summary: string;
+  stack: string;
+  links?: Link[];
+  details?: CaseDetails;
+  /** Small decorative thumbnail; the row text already describes it. */
+  thumb?: Omit<Shot, "alt">;
+};
+
+export type InquiryType = "senior" | "product" | "other";
 
 export type SiteContent = {
   locale: Locale;
@@ -38,6 +75,8 @@ export type SiteContent = {
     home: string;
     skipToContent: string;
     menu: string;
+    /** Screen-reader note on links that open in a new tab. */
+    newTab: string;
     links: Link[];
     /** Link to the same page in the other locale. */
     switch: Link & { lang: Locale; srText: string };
@@ -45,20 +84,31 @@ export type SiteContent = {
   hero: {
     kicker: string;
     h1: string;
-    /** Substring of h1 that gets the terracotta underline. */
-    h1Underline: string;
     lead: string;
     primary: Link;
     secondary: Link;
+    /** Three short facts shown on one quiet line under the buttons. */
+    facts: string[];
+    factsLabel: string;
     portrait?: Media;
   };
-  proof: { ariaLabel: string; items: { value: string; text: string }[] };
+  recognition: {
+    label: string;
+    title: string;
+    stories: Story[];
+  };
   work: {
     label: string;
     title: string;
-    intro: string;
+    /** Summary text of the native <details> elements. */
+    detailsLabel: string;
     blockLabels: { problem: string; built: string; time: string; result: string; stack: string };
-    cases: Case[];
+    cases: ProductionCase[];
+  };
+  projects: {
+    label: string;
+    title: string;
+    items: Project[];
     others: string;
   };
   method: {
@@ -76,12 +126,7 @@ export type SiteContent = {
     items: { role: string; dates: string; text: string; compact?: boolean }[];
     educationLabel: string;
     education: string;
-  };
-  roles: {
-    label: string;
-    title: string;
-    items: { title: string; text: string; tag?: string }[];
-    note: string;
+    certifications: string;
   };
   contact: {
     label: string;
@@ -91,8 +136,7 @@ export type SiteContent = {
     email: string;
     linkedin: Link;
     github: Link;
-    cvEn: Link;
-    cvEs: Link;
+    cv: Link;
     form: {
       name: string;
       email: string;

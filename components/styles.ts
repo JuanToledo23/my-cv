@@ -1,16 +1,23 @@
-// Shared class lists. Kept here so buttons and links look the same everywhere.
-export const container = "mx-auto w-full max-w-page px-6 md:px-10";
+// Shared class lists, so layout, labels and links look the same everywhere.
+
+/** Page container: 20 px gutter on phones, wider from tablet. */
+export const container = "mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12";
+
+/** 12-column grid from lg; a single column below. */
+export const grid12 = "lg:grid lg:grid-cols-12 lg:gap-x-8";
+
+/** Small uppercase mono label. */
+export const label = "font-mono text-label uppercase text-ink-3";
+
+/** Mono data line (stack, meta). */
+export const mono = "font-mono text-[13px] leading-relaxed tracking-[0.02em] text-ink-3";
+
+/** Inline text link with a growing underline. */
+export const textLink = "link-line text-accent hover:text-accent-ink";
 
 const buttonBase =
-  "inline-flex items-center justify-center rounded-md px-5 py-3 text-meta font-semibold transition-colors";
+  "btn relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden px-5 py-3 text-meta font-semibold";
 
-export const buttonPrimary = `${buttonBase} bg-accent text-paper hover:bg-accent-ink`;
+export const buttonPrimary = `${buttonBase} btn-primary bg-accent text-paper`;
 
-export const buttonSecondary = `${buttonBase} border border-rule bg-surface text-ink hover:border-ink-3`;
-
-export const buttonSmall =
-  "inline-flex items-center rounded-md border border-rule bg-surface px-3 py-1.5 text-meta font-medium text-ink transition-colors hover:border-ink-3";
-
-export const textLink = "text-accent underline-offset-4 hover:text-accent-ink hover:underline";
-
-export const label = "text-label font-semibold uppercase text-ink-3";
+export const buttonSecondary = `${buttonBase} btn-secondary border border-ink text-ink`;

@@ -3,22 +3,23 @@ import type { SiteContent } from "./types";
 export const es: SiteContent = {
   locale: "es",
   meta: {
-    title: "Juan Toledo — Ingeniero Full-Stack Senior · Productos de punta a punta",
+    title: "Juan Toledo — Senior Software Engineer · Productos de punta a punta",
     description:
-      "Entrego productos completos de la definición a producción con una metodología spec-driven asistida por IA. Abierto a roles senior, founding engineer y cofundador técnico.",
+      "Entrego productos completos de la definición a producción con una metodología spec-driven asistida por IA.",
     path: "/es",
     ogLocale: "es_MX",
-    ogTagline: "Ingeniero Full-Stack Senior · Productos de punta a punta",
-    ogAlt: "Juan Toledo, Ingeniero Full-Stack Senior. Productos de punta a punta.",
-    jobTitle: "Ingeniero Full-Stack Senior",
+    ogTagline: "Senior Software Engineer · Productos de punta a punta",
+    ogAlt: "Juan Toledo, Senior Software Engineer. Productos de punta a punta.",
+    jobTitle: "Senior Software Engineer",
     locality: "Ciudad de México",
   },
   nav: {
     home: "Juan Toledo",
     skipToContent: "Saltar al contenido",
     menu: "Menú",
+    newTab: "se abre en una pestaña nueva",
     links: [
-      { label: "Sobre mí", href: "#about" },
+      { label: "Reconocimientos", href: "#recognition" },
       { label: "Trabajo", href: "#work" },
       { label: "Cómo trabajo", href: "#method" },
       { label: "Experiencia", href: "#experience" },
@@ -27,35 +28,77 @@ export const es: SiteContent = {
     switch: { label: "EN", href: "/", lang: "en", srText: "View in English" },
   },
   hero: {
-    kicker: "Juan Alberto Toledo Tello · Ciudad de México · Remoto",
+    kicker: "Juan Alberto Toledo Tello · Ciudad de México",
     h1: "Llevo productos de la idea a producción.",
-    h1Underline: "a producción",
-    lead: "Ingeniero full-stack senior con más de 9 años. Trabajo con una metodología spec-driven y agentes de código con IA, lo que me permite cubrir lo que normalmente requiere un equipo: investigar, especificar, construir y entregar, con calidad de equipo. El stack y la nube son decisión del proyecto, no una limitación mía.",
+    lead: "Ingeniero de software senior con más de 9 años. Construyo con agentes de IA bajo un método claro: especificar primero, construir en pasos pequeños y verificados, y revisar todo antes de entregar.",
     primary: { label: "Ver el trabajo", href: "#work" },
     secondary: { label: "Descargar CV", href: "/cv/Juan-Toledo-CV-ES.pdf" },
+    factsLabel: "Resultados destacados",
+    facts: [
+      "NASA Space Apps 2026 · Global Nominee",
+      "Frontier Hackathon · Finalista, 2.º de 14",
+      "Más de 9 años llevando software a producción",
+    ],
   },
-  proof: {
-    ariaLabel: "Resultados destacados",
-    items: [
+  recognition: {
+    label: "Reconocimientos",
+    title: "Trabajo reciente, puesto a prueba",
+    stories: [
       {
-        value: "Demos semanales al CEO",
-        text: "Buscador de cuentas para una plataforma de analítica B2B, a mi cargo de principio a fin.",
+        slug: "zafra-radar",
+        tag: "NASA Space Apps Challenge 2026 · Global Nominee · Distinción local «Impacto Morelos»",
+        title: "Zafra Radar",
+        statement:
+          "Muestra, parcela por parcela, dónde ya se cortó la caña de azúcar, usando imágenes de radar tomadas desde el espacio.",
+        body: "Soy de Zacatepec, Morelos, un pueblo cañero. Los satélites de radar ven el suelo a través de las nubes y el humo, de día o de noche; por eso Zafra Radar lee los datos del satélite de radar NISAR de la NASA y marca cada parcela como en pie o cosechada. Confirma las quemas con datos de incendios de la NASA y escribe un resumen breve y claro de cada parcela con un modelo de lenguaje.",
+        facts: [
+          "Validado en Morelos, México, y en Ribeirão Preto, Brasil, y comparado con cifras oficiales de zafra.",
+          "La librería de investigación se publicó como código abierto (MIT) antes del evento; la aplicación se construyó durante el fin de semana del hackathon.",
+          "Uno de los proyectos que la sede de Zacatepec envió a la evaluación global de la NASA.",
+        ],
+        links: [
+          { label: "Abrir la aplicación", href: "https://zafraradar.earth" },
+          { label: "Página del proyecto", href: "https://hola.zafraradar.earth" },
+          { label: "Código de la aplicación", href: "https://github.com/JuanToledo23/zafra-radar-app" },
+          { label: "Código de la investigación", href: "https://github.com/JuanToledo23/zafra-radar-research" },
+        ],
+        image: {
+          src: "/work/zafra-radar-app.png",
+          alt: "Mapa de Zafra Radar con parcelas de caña alrededor de Zacatepec, Morelos",
+          width: 2880,
+          height: 1800,
+        },
       },
       {
-        value: "2 semanas",
-        text: "Plataforma de pedidos y pago en mesa para restaurantes, definida y construida de punta a punta.",
-      },
-      {
-        value: "30 → 8 min, sin fallos",
-        text: "Motor de carga masiva sobre 50,000+ registros y 5 bases de datos en logística.",
+        slug: "kipu-anonymizer",
+        tag: "Frontier Hackathon (Lab10) · Ciudad de México, 2026 · Finalista",
+        title: "Kipu Anonymizer",
+        statement:
+          "Una herramienta que quita la información personal de los datos, para poder compartirlos sin exponer a nadie.",
+        body: "Construida en un solo día, en un hackathon presencial. El reto era permitir que una empresa comparta sus datos protegiendo a las personas que aparecen en ellos. La herramienta de cada equipo se calificó con un conjunto de datos que los equipos nunca vieron.",
+        facts: [
+          "96.9 de 100 con los datos ocultos.",
+          "2.º de 14 equipos en su reto; finalista.",
+          "42 participantes presenciales, de 190 postulantes.",
+          "Código abierto (MIT).",
+        ],
+        links: [
+          { label: "Código", href: "https://github.com/JuanToledo23/kipu-anonymizer" },
+          { label: "Diseño del sistema", href: "https://juantoledo23.github.io/kipu-anonymizer" },
+        ],
+        image: {
+          src: "/work/kipu-design.png",
+          alt: "Página de diseño del sistema de Kipu Anonymizer",
+          width: 2880,
+          height: 1800,
+        },
       },
     ],
   },
   work: {
     label: "Trabajo",
-    title: "Productos construidos de punta a punta",
-    intro:
-      "Cada caso sigue el mismo camino: un problema real, una especificación cerrada, un producto funcionando.",
+    title: "En producción",
+    detailsLabel: "Detalles",
     blockLabels: {
       problem: "Problema",
       built: "Qué construí",
@@ -65,62 +108,118 @@ export const es: SiteContent = {
     },
     cases: [
       {
-        slug: "restaurant-qr",
-        title: "Plataforma de menú QR, pedidos y pago en mesa para restaurantes",
-        meta: "2026 · Fundador · En pruebas de usabilidad, piloto en CDMX",
-        problem:
-          "En México los comensales siguen esperando al mesero para pedir y para pagar, y dividir la cuenta es un lío. Los restaurantes pierden rotación de mesas y propinas.",
-        built:
-          "Los comensales escanean un QR, piden y pagan desde el celular. Cada persona puede llevar su propia cuenta, o la mesa puede pedir al mesero como siempre, y ambas conviven. Incluye consola de personal, panel del dueño y gestión de menú.",
-        time: "Definida y construida en 2 semanas a 2 horas diarias, en 10 sub-specs verificadas.",
-        result: "Producto completo listo para piloto; en pruebas de usabilidad con comensales reales.",
-        stack: "React (PWA) · FastAPI · PostgreSQL · Conekta",
+        slug: "navigator",
+        title: "Navigator, buscador de cuentas para equipos de Customer Success",
+        meta: "QuadSci · 2026 · En producción · Proyecto de equipo",
+        statement:
+          "Un buscador que ayuda a los equipos de Customer Success a encontrar qué cuentas de clientes están creciendo y cuáles están en riesgo.",
+        details: {
+          problem:
+            "Los gerentes de Customer Success en empresas de software B2B necesitan encontrar qué clientes crecen, cuáles están en riesgo y por qué, entre cientos de cuentas y muchos meses de datos.",
+          built:
+            "Un buscador donde un CSM combina criterios de negocio (crecimiento, uso de funcionalidades, señales de riesgo), guarda búsquedas, compara resultados entre meses (qué cuentas se quedaron, entraron o salieron) y los exporta. El proyecto está a mi cargo de principio a fin: arquitectura, definición de tareas, backend e integración del trabajo de frontend del equipo.",
+          time: "Entregado en iteraciones con revisión de código del equipo y demos semanales en vivo al CEO y a producto.",
+          result: "Búsqueda, comparación entre meses y exportación funcionando; en producción.",
+        },
+        stack: "FastAPI · Vue 3 · PostgreSQL · Docker (AWS, GCP, Azure)",
+      },
+      {
+        slug: "traxion",
+        meta: "Traxión · 2024 – 2026 · Ciudad de México",
+        figure: { from: 30, to: 8, unit: "min" },
+        statement:
+          "Rediseñé el motor de actualización masiva de una plataforma de transporte de personal: más de 50,000 registros en 5 bases de datos, de 30 minutos a 8 y sin fallos.",
+        facts: [
+          "6 de 27 microservicios construidos desde cero.",
+          "Un asistente de WhatsApp 24/7 que entrega pases de acceso.",
+          "Un monitor en tiempo real para cientos de vehículos.",
+        ],
+        stack: "React · TypeScript · Node.js · Python · AWS",
+      },
+    ],
+  },
+  projects: {
+    label: "Proyectos",
+    title: "Proyectos propios y código abierto",
+    items: [
+      {
+        slug: "wapi",
+        title: "Wapi, inbox WhatsApp + Instagram con agente de IA",
+        year: "2025",
+        summary:
+          "Una sola bandeja para WhatsApp e Instagram, con un agente de IA que responde a los clientes y pasa la conversación a una persona cuando hace falta.",
+        stack: "Chatwoot · Hono.js · OpenAI · WhatsApp Business API",
+        links: [{ label: "github.com/JuanToledo23/wapi-agent", href: "https://github.com/JuanToledo23/wapi-agent" }],
+        details: {
+          problem:
+            "Las PyMEs en México venden y dan soporte por WhatsApp e Instagram, desde varios teléfonos, sin historial y sin nadie que responda de noche.",
+          built:
+            "Un solo inbox para ambos canales con un agente de IA que responde solo y pasa a una persona cuando hace falta. Dos agentes de demostración (una notaría y una reclutadora) y demo en vivo con una clienta real.",
+          time: "Stack de demo completo construido desde cero; aquí consolidé la metodología spec-driven que uso hoy.",
+          result: "Demo funcionando con cuenta de WhatsApp Business registrada.",
+        },
       },
       {
         slug: "brightpath",
         title: "BrightPath, SaaS EdTech para colegios privados",
-        meta: "2025 – actual · Cofundador",
-        problem:
-          "Los colegios privados escriben evaluaciones a mano y no tienen forma rápida de comprobar que las preguntas corresponden al plan de estudios oficial.",
-        built:
-          "Una plataforma donde los colegios crean y validan evaluaciones. Banco de 965 preguntas, más de 670 clasificadas automáticamente por competencia con la API de Claude, y validación contra 68 documentos oficiales con búsqueda semántica (RAG sobre pgvector). Inicio de sesión con Google y Microsoft, datos separados por colegio.",
-        time: "Construido como único ingeniero en paralelo a mi trabajo principal.",
-        result: "Producto funcionando con portal de experto pedagógico; incorporando los primeros colegios.",
+        year: "2025 – actual",
+        summary:
+          "Una plataforma para que colegios privados creen evaluaciones y las validen contra el plan de estudios oficial.",
         stack: "Next.js · Supabase (RLS) · pgvector · API de Claude",
+        details: {
+          problem:
+            "Los colegios privados escriben evaluaciones a mano y no tienen forma rápida de comprobar que las preguntas corresponden al plan de estudios oficial.",
+          built:
+            "Una plataforma donde los colegios crean y validan evaluaciones. Banco de 965 preguntas, más de 670 clasificadas automáticamente por competencia con la API de Claude, y validación contra 68 documentos oficiales con búsqueda semántica (RAG sobre pgvector). Inicio de sesión con Google y Microsoft, datos separados por colegio.",
+          time: "Construido en paralelo a mi trabajo principal.",
+          result: "Producto funcionando, con un portal para expertos pedagógicos.",
+        },
       },
       {
-        slug: "wapi",
-        title: "Wapi, inbox WhatsApp + Instagram con agente de IA",
-        meta: "2025 · Fundador",
-        problem:
-          "Las PyMEs en México venden y dan soporte por WhatsApp e Instagram, desde varios teléfonos, sin historial y sin nadie que responda de noche.",
-        built:
-          "Un solo inbox para ambos canales con un agente de IA que responde solo y pasa a una persona cuando hace falta. Dos agentes de demostración (una notaría y una reclutadora) y demo en vivo con una clienta real.",
-        time: "Stack de demo completo construido desde cero; aquí consolidé la metodología spec-driven que uso hoy.",
-        result: "Demo funcionando con cuenta de WhatsApp Business registrada.",
-        stack: "Chatwoot · Hono.js · OpenAI · WhatsApp Business API",
+        slug: "analytics-dashboard",
+        title: "Dashboard de analítica con IA",
+        year: "2026",
+        summary:
+          "Un dashboard de analítica de demostración con chat de IA sobre los datos, recomendaciones escritas por un modelo de lenguaje y 424 pruebas automatizadas.",
+        stack: "Vue 3 · FastAPI · Docker · CI/CD",
+        links: [
+          { label: "github.com/JuanToledo23/spacex-dashboard", href: "https://github.com/JuanToledo23/spacex-dashboard" },
+        ],
       },
       {
-        slug: "navigator",
-        title: "Navigator, buscador de cuentas para equipos de Customer Success",
-        meta: "2026 · Senior Full-Stack Developer en QuadSci · En desarrollo, proyecto de equipo",
-        problem:
-          "Los gerentes de Customer Success en empresas de software B2B necesitan encontrar qué clientes crecen, cuáles están en riesgo y por qué, entre cientos de cuentas y muchos meses de datos.",
-        built:
-          "Un buscador donde un CSM combina criterios de negocio (crecimiento, uso de funcionalidades, señales de riesgo), guarda búsquedas, compara resultados entre meses (qué cuentas se quedaron, entraron o salieron) y los exporta. El proyecto está a mi cargo de principio a fin: arquitectura, definición de tareas, backend e integración del trabajo de frontend del equipo.",
-        time: "Entregado en iteraciones con revisión de código del equipo y demos semanales en vivo al CEO y a producto.",
-        result: "Búsqueda, comparación entre meses y exportación funcionando; camino a producción.",
-        stack: "FastAPI · Vue 3 · PostgreSQL · Docker (AWS, GCP, Azure)",
+        slug: "sobremesa",
+        title: "Sobremesa, pedidos y pago en mesa para restaurantes",
+        year: "2026",
+        summary: "Los comensales escanean un código QR, piden y pagan desde su celular.",
+        stack: "React (PWA) · FastAPI · PostgreSQL · Conekta",
+        links: [{ label: "github.com/JuanToledo23/sobremesa", href: "https://github.com/JuanToledo23/sobremesa" }],
+        details: {
+          problem:
+            "En México los comensales siguen esperando al mesero para pedir y para pagar, y dividir la cuenta es un lío. Los restaurantes pierden rotación de mesas y propinas.",
+          built:
+            "Los comensales escanean un QR, piden y pagan desde el celular. Cada persona puede llevar su propia cuenta, o la mesa puede pedir al mesero como siempre, y ambas conviven. Incluye consola de personal, panel del dueño y gestión de menú.",
+          time: "Definida y construida en 2 semanas a 2 horas diarias, en 10 sub-specs verificadas.",
+          result: "Producto completo listo para piloto; en pruebas de usabilidad con comensales reales.",
+        },
+      },
+      {
+        slug: "motion-catalog",
+        title: "Motion Catalog",
+        year: "2026",
+        summary: "Un catálogo de animaciones web avanzadas hechas con código.",
+        stack: "Astro · GSAP · Lenis",
+        links: [{ label: "motion.cauce.tech", href: "https://motion.cauce.tech" }],
+        thumb: { src: "/work/motion-catalog.png", width: 2880, height: 1800 },
       },
     ],
     others:
-      "También: Tendero, kit POS llave en mano para micronegocios en tablet Android (2025, pausado) · Cauce, consultoría de producto digital, cauce.tech (2024 – actual, socio fundador) · Un dashboard de analítica con chat de IA y recomendaciones, 424 pruebas automatizadas, quadsci.juantoledo.com.mx.",
+      "También: Tendero, kit POS para micronegocios en tablet Android (2025, pausado) · Cauce, consultoría de producto digital, cauce.tech (2024 – actual).",
   },
   method: {
     label: "Método",
     title: "Cómo trabajo",
     intro:
-      "Desarrollo spec-driven con agentes de código con IA como implementadores supervisados. El método es lo que permite que una persona entregue con calidad de equipo.",
+      "Desarrollo guiado por especificaciones, con agentes de IA como implementadores supervisados. El agente escribe; yo decido y verifico.",
     steps: [
       {
         title: "Investigar primero",
@@ -166,26 +265,8 @@ export const es: SiteContent = {
     educationLabel: "Formación",
     education:
       "Maestría en Dirección e Ingeniería en Sitios Web, UNIR (2024) · Ingeniería en Sistemas Computacionales, TecNM Zacatepec (2017)",
-  },
-  roles: {
-    label: "Roles",
-    title: "A qué estoy abierto",
-    items: [
-      {
-        title: "Ingeniero full-stack senior",
-        text: "Tomar un área de producto de principio a fin en un equipo que valora specs, pruebas y revisión de código.",
-      },
-      {
-        title: "Founding engineer",
-        text: "Ser el primer ingeniero: convertir la visión del fundador en un producto funcionando y en las bases sobre las que construirán los siguientes.",
-      },
-      {
-        title: "Cofundador técnico",
-        text: "Cubrir toda la parte técnica de una empresa nueva, de la definición a producción, con la disciplina para que siga siendo mantenible.",
-        tag: "fundador",
-      },
-    ],
-    note: "Remoto desde Ciudad de México. Inglés: profesional en lectura y escritura; conversación en mejora.",
+    certifications:
+      "Certificaciones: Claude Code in Action (Anthropic) · Scrum Foundation Professional Certificate (CertiProf) · JavaScript Developer",
   },
   contact: {
     label: "Contacto",
@@ -198,8 +279,7 @@ export const es: SiteContent = {
       href: "https://www.linkedin.com/in/juan-alberto-toledo-tello",
     },
     github: { label: "github.com/JuanToledo23", href: "https://github.com/JuanToledo23" },
-    cvEn: { label: "Descargar CV (EN)", href: "/cv/Juan-Toledo-CV-EN.pdf" },
-    cvEs: { label: "Descargar CV (ES)", href: "/cv/Juan-Toledo-CV-ES.pdf" },
+    cv: { label: "Descargar CV (PDF)", href: "/cv/Juan-Toledo-CV-ES.pdf" },
     form: {
       name: "Nombre",
       email: "Correo",
@@ -207,7 +287,6 @@ export const es: SiteContent = {
       topicPlaceholder: "Elige una opción",
       topics: [
         { value: "senior", label: "Un rol senior" },
-        { value: "founding", label: "Founding engineer / cofundador" },
         { value: "product", label: "Construir un producto" },
         { value: "other", label: "Otra cosa" },
       ],

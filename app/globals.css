@@ -1,58 +1,71 @@
 @import "tailwindcss";
 
-/* Design tokens. Light is the design; dark follows prefers-color-scheme below. */
+/*
+ * Design tokens. One light theme for every visitor; the palette comes from the cane
+ * fields around Zacatepec, Morelos. lib/site.ts repeats these hex values for the
+ * generated images; keep both in sync.
+ *
+ * Contrast (WCAG): ink 16.4, ink-2 9.6, ink-3 4.8, accent 7.0, accent-ink 9.2 on paper.
+ * ink-3 on accent-tint is 4.5. Ember on paper is 4.2, so it is used only for large
+ * text and marks (3:1). Form fields use ink-3 borders (5.2 on surface); rule is decorative.
+ */
 @theme {
-  --color-paper: #fafaf7;
-  --color-surface: #ffffff;
-  --color-rule: #e6e4dd;
-  --color-ink: #16181d;
-  --color-ink-2: #3f434b;
-  --color-ink-3: #6b7078;
-  --color-accent: #0f766e;
-  --color-accent-ink: #0b5c56;
-  --color-warm: #b5542a;
-  --color-accent-tint: #eef6f4;
+  --color-paper: #f6f3ea;
+  --color-surface: #fffdf8;
+  --color-rule: #dcd7c8;
+  --color-ink: #14160f;
+  --color-ink-2: #3d4034;
+  --color-ink-3: #6a6d5f;
+  --color-accent: #1f5d3a;
+  --color-accent-ink: #174a2e;
+  --color-accent-tint: #e9efe2;
+  --color-warm: #c4501b;
 
-  --text-display: clamp(36px, 6vw, 64px);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.02em;
-  --text-title: clamp(28px, 3.5vw, 40px);
-  --text-title--line-height: 1.15;
-  --text-title--letter-spacing: -0.015em;
-  --text-h3: 22px;
-  --text-h3--line-height: 1.3;
+  --text-display: clamp(44px, 8vw, 104px);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.04em;
+  --text-title: clamp(34px, 4.6vw, 60px);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.03em;
+  --text-story: clamp(40px, 6vw, 80px);
+  --text-story--line-height: 1;
+  --text-story--letter-spacing: -0.035em;
+  --text-statement: clamp(24px, 2.7vw, 36px);
+  --text-statement--line-height: 1.22;
+  --text-statement--letter-spacing: -0.015em;
+  --text-figure: clamp(64px, 12vw, 168px);
+  --text-figure--line-height: 0.9;
+  --text-figure--letter-spacing: -0.045em;
+  --text-h3: clamp(22px, 2vw, 28px);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.015em;
   --text-body: 17px;
   --text-body--line-height: 1.6;
-  --text-meta: 14px;
-  --text-meta--line-height: 1.5;
+  --text-meta: 15px;
+  --text-meta--line-height: 1.55;
   --text-label: 12px;
-  --text-label--line-height: 1.4;
-  --text-label--letter-spacing: 0.08em;
+  --text-label--line-height: 1.5;
+  --text-label--letter-spacing: 0.12em;
+  --text-numeral: clamp(40px, 5vw, 72px);
+  --text-numeral--line-height: 1;
+  --text-numeral--letter-spacing: -0.04em;
 
-  --container-measure: 68ch;
-  --container-page: 1120px;
+  --container-measure: 64ch;
+  --container-page: 1320px;
+
+  --header-height: 64px;
 }
 
 /* next/font exposes generated family names through these variables. */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-paper: #121316;
-    --color-surface: #191b1f;
-    --color-rule: #2a2d33;
-    --color-ink: #f2f1ec;
-    --color-ink-2: #c9c8c1;
-    --color-ink-3: #9a9a94;
-    --color-accent: #5ec2b7;
-    --color-accent-ink: #8ad9d0;
-    --color-warm: #e08a62;
-    --color-accent-tint: #17231f;
-    color-scheme: dark;
-  }
+:root {
+  /* One percent of the large viewport height; lib/motion/viewport.ts holds it on touch. */
+  --vh: 1lvh;
 }
 
 @media (min-width: 768px) {
@@ -63,8 +76,10 @@
 
 @layer base {
   html {
+    color-scheme: light;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    /* Anchors land below the sticky header. Lenis reads this value too. */
+    scroll-padding-top: calc(var(--header-height) + 24px);
   }
 
   body {
@@ -74,20 +89,141 @@
   h1,
   h2,
   h3 {
-    @apply font-serif font-medium text-ink;
+    @apply font-display font-semibold text-ink;
     font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
 
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 1px;
   }
 
   ::selection {
     background: var(--color-accent-tint);
     color: var(--color-ink);
   }
+
+  /* Native disclosure: a mono label with a plus that turns into a minus. */
+  details > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+  details > summary [data-summary-icon]::after {
+    content: "+";
+  }
+  details[open] > summary [data-summary-icon]::after {
+    content: "−";
+  }
+}
+
+@layer components {
+  /*
+   * Text links: a faint full underline at rest; on hover and focus a solid line sweeps
+   * in from the left over it (transform only). Nav links (.link-quiet) have no rest line.
+   */
+  .link-line {
+    position: relative;
+    text-decoration: none;
+  }
+  .link-line::before,
+  .link-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+  }
+  .link-line::before {
+    opacity: 0.35;
+  }
+  .link-quiet::before {
+    opacity: 0;
+  }
+  .link-line::after {
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .link-line:hover::after,
+  .link-line:focus-visible::after,
+  .link-line[aria-current]::after {
+    transform: scaleX(1);
+  }
+  .link-line [data-arrow] {
+    display: inline-block;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .link-line:hover [data-arrow],
+  .link-line:focus-visible [data-arrow] {
+    transform: translate(3px, -3px);
+  }
+
+  /* Button fills are hidden until the motion layer collapses and shows them. */
+  [data-fill] {
+    opacity: 0;
+  }
+
+  /*
+   * Without the motion layer (no JavaScript, reduced motion) buttons change color on
+   * hover and focus. With it, a fill grows instead (components/motion/HoverStates.tsx).
+   */
+  html:not([data-motion="full"]) .btn-primary:hover,
+  html:not([data-motion="full"]) .btn-primary:focus-visible {
+    background-color: var(--color-accent-ink);
+  }
+  html:not([data-motion="full"]) .btn-secondary:hover,
+  html:not([data-motion="full"]) .btn-secondary:focus-visible {
+    background-color: var(--color-accent-tint);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+}
+
+/* Lenis (smooth scrolling). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/*
+ * Before hydration the hero title is held back for its line reveal, only when scripts
+ * run and motion is allowed (html.js-motion is set by an inline script). If the motion
+ * layer never arrives, the title shows anyway after 1.2 s.
+ */
+@keyframes hero-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+.js-motion [data-hero-title]:not([data-ready]) {
+  opacity: 0;
+  animation: hero-failsafe 0.01s linear 1.2s forwards;
+}
+
+/* Split lines and words from the motion layer. */
+.reveal-line {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -98,6 +234,29 @@
   *,
   *::before,
   *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
+
+  .js-motion [data-hero-title]:not([data-ready]) {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* Pinned How I work steps (components/motion/PinnedSteps.tsx, 1024 px and up). */
+[data-pinned] [data-steps] {
+  display: grid;
+}
+[data-pinned] [data-step] {
+  grid-area: 1 / 1;
+}
+[data-rail] { display: none; }
+[data-pinned] [data-rail] { display: block; }
+[data-pinned] [data-step] {
+  border-top-width: 0;
+  padding-top: 0;
 }

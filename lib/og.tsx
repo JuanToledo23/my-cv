@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { content } from "@/content";
 import type { Locale } from "@/content/types";
-import { PERSON_SHORT_NAME, SITE_HOST, palette } from "./site";
+import { HEADING_FONT, PERSON_SHORT_NAME, SITE_HOST, palette } from "./site";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -11,8 +11,8 @@ const fontDir = join(process.cwd(), "assets/fonts");
 
 export async function renderOgImage(locale: Locale) {
   const { meta } = content[locale];
-  const [fraunces, inter] = await Promise.all([
-    readFile(join(fontDir, "Fraunces-SemiBold.ttf")),
+  const [heading, inter] = await Promise.all([
+    readFile(join(fontDir, HEADING_FONT.file)),
     readFile(join(fontDir, "Inter-Medium.ttf")),
   ]);
 
@@ -33,7 +33,7 @@ export async function renderOgImage(locale: Locale) {
       >
         <div style={{ display: "flex", width: 96, height: 6, background: palette.warm }} />
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontFamily: "Fraunces", fontSize: 104, lineHeight: 1.05, letterSpacing: "-0.02em" }}>
+          <div style={{ fontFamily: HEADING_FONT.name, fontSize: 104, lineHeight: 1.05, letterSpacing: "-0.04em" }}>
             {PERSON_SHORT_NAME}
           </div>
           <div style={{ display: "flex", flexDirection: "column", marginTop: 28, fontSize: 40, color: palette.accent }}>
@@ -58,7 +58,7 @@ export async function renderOgImage(locale: Locale) {
     {
       ...ogSize,
       fonts: [
-        { name: "Fraunces", data: fraunces, weight: 600, style: "normal" },
+        { name: HEADING_FONT.name, data: heading, weight: 600, style: "normal" },
         { name: "Inter", data: inter, weight: 500, style: "normal" },
       ],
     },

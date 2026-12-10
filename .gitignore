@@ -42,3 +42,7 @@ next-env.d.ts
 
 # private notes (not part of the site)
 /_private/
+
+# local reports (never commit)
+INVESTIGATION_*.md
+HANDOFF_*.md

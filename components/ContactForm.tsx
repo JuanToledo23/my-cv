@@ -4,12 +4,16 @@ import { startTransition, useActionState, useEffect, useRef } from "react";
 import { sendContact } from "@/app/actions/contact";
 import type { SiteContent } from "@/content/types";
 import type { ContactField, ContactState } from "@/lib/contact";
+import { Arrow } from "./Arrow";
 import { buttonPrimary } from "./styles";
 
 type FormCopy = SiteContent["contact"]["form"];
 
+// Field borders use ink-3: 5.2:1 on surface, above the 3:1 needed for form controls.
 const inputClass =
-  "mt-2 block w-full rounded-md border border-rule bg-surface px-3.5 py-2.5 text-ink placeholder:text-ink-3 hover:border-ink-3 aria-[invalid=true]:border-warm";
+  "mt-2 block min-h-12 w-full border border-ink-3 bg-surface px-3.5 py-3 text-body text-ink placeholder:text-ink-3 hover:border-ink focus-visible:border-accent aria-[invalid=true]:border-warm aria-[invalid=true]:border-2";
+
+const FIELD_ORDER: ContactField[] = ["name", "email", "topic", "message"];
 
 function Field({
   id,
@@ -24,12 +28,13 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={`contact-${id}`} className="text-meta font-medium text-ink">
+      <label htmlFor={`contact-${id}`} className="font-mono text-label uppercase text-ink-2">
         {label}
       </label>
       {children}
       {error && (
-        <p id={`contact-${id}-error`} className="mt-1.5 text-meta text-warm">
+        <p id={`contact-${id}-error`} className="mt-2 text-meta text-ink">
+          <span aria-hidden="true" className="mr-2 inline-block h-0.5 w-3 bg-warm align-middle" />
           {error}
         </p>
       )}
@@ -51,6 +56,11 @@ export function ContactForm({ form }: { form: FormCopy }) {
 
   useEffect(() => {
     if (state.status === "success") formRef.current?.reset();
+    // After a failed submit, move focus to the first invalid field.
+    if (state.status === "invalid") {
+      const first = FIELD_ORDER.find((f) => state.fields.includes(f));
+      if (first) document.getElementById(`contact-${first}`)?.focus();
+    }
   }, [state]);
 
   const invalid = state.status === "invalid" ? state.fields : [];
@@ -72,7 +82,7 @@ export function ContactForm({ form }: { form: FormCopy }) {
           : "";
 
   return (
-    <form ref={formRef} action={action} onSubmit={onSubmit} noValidate className="grid gap-5">
+    <form ref={formRef} action={action} onSubmit={onSubmit} noValidate className="grid gap-7">
       <Field id="name" label={form.name} error={errorFor("name")}>
         <input {...a11y("name")} type="text" autoComplete="name" required maxLength={80} className={inputClass} />
       </Field>
@@ -101,9 +111,11 @@ export function ContactForm({ form }: { form: FormCopy }) {
         <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={pending} className={`${buttonPrimary} disabled:opacity-70`}>
+      <div className="flex flex-wrap items-center gap-5">
+        <button type="submit" disabled={pending} data-hover="primary" className={`${buttonPrimary} disabled:opacity-70`}>
+          <span data-fill aria-hidden="true" className="absolute inset-0 -z-10 origin-left bg-accent-ink" />
           {pending ? form.sending : form.submit}
+          <Arrow />
         </button>
         <p role="status" aria-live="polite" className="text-meta text-ink-2">
           {status}

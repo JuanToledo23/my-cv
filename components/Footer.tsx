@@ -7,14 +7,14 @@ export function Footer({ footer, switchLink }: Props) {
   const year = String(new Date().getFullYear());
   return (
     <footer className={container}>
-      <div className="flex flex-col gap-3 border-t border-rule py-8 text-meta text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-t border-rule py-10 font-mono text-[13px] tracking-[0.02em] text-ink-3 sm:flex-row sm:items-center sm:justify-between">
         <p>
           {footer.copyright.replace("{year}", year)} · {footer.builtWith}
         </p>
         <a
           href={switchLink.href}
           hrefLang={switchLink.lang}
-            className="font-semibold text-accent underline-offset-4 hover:text-accent-ink hover:underline"
+          className="link-line self-start font-medium text-accent hover:text-accent-ink sm:self-auto"
         >
           {switchLink.label}
           <span lang={switchLink.lang} className="sr-only">

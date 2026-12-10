@@ -1,39 +1,42 @@
 import type { SiteContent } from "@/content/types";
 import { ContactForm } from "./ContactForm";
 import { Section } from "./Section";
-import { label, textLink } from "./styles";
+import { grid12, label, textLink } from "./styles";
 
-export function Contact({ contact }: { contact: SiteContent["contact"] }) {
+type Props = { contact: SiteContent["contact"]; newTab: string; number: number };
+
+export function Contact({ contact, newTab, number }: Props) {
   const direct = [
-    { label: contact.email, href: `mailto:${contact.email}` },
-    contact.linkedin,
-    contact.github,
+    { label: contact.email, href: `mailto:${contact.email}`, external: false },
+    { ...contact.linkedin, external: true },
+    { ...contact.github, external: true },
   ];
   return (
-    <Section id="contact" label={contact.label} title={contact.title} intro={contact.intro}>
-      <div className="grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
-        <div>
+    <Section id="contact" number={number} label={contact.label} title={contact.title} intro={contact.intro}>
+      <div className={grid12}>
+        <div className="lg:col-span-4 lg:col-start-1">
           <p className={label}>{contact.directLabel}</p>
-          <ul className="mt-4 grid gap-3">
+          <ul className="mt-4 border-b border-rule">
             {direct.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className={`${textLink} break-words`}>
+              <li key={link.href} className="border-t border-rule py-3">
+                <a
+                  href={link.href}
+                  {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className={`${textLink} break-words text-meta font-medium`}
+                >
                   {link.label}
+                  {link.external && <span className="sr-only"> ({newTab})</span>}
                 </a>
               </li>
             ))}
           </ul>
-          <ul className="mt-8 grid gap-3">
-            {[contact.cvEn, contact.cvEs].map((cv) => (
-              <li key={cv.href}>
-                <a href={cv.href} download className={textLink}>
-                  {cv.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-8">
+            <a href={contact.cv.href} download className={`${textLink} text-meta font-medium`}>
+              {contact.cv.label}
+            </a>
+          </p>
         </div>
-        <div className="relative rounded-lg border border-rule bg-surface p-6 md:p-8">
+        <div className="relative mt-14 lg:col-span-7 lg:col-start-6 lg:mt-0">
           <ContactForm form={contact.form} />
         </div>
       </div>

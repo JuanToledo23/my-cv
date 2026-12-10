@@ -1,26 +1,35 @@
 import type { SiteContent } from "@/content/types";
-import { label } from "./styles";
+import { Reveal } from "./motion/Reveal";
 import { Section } from "./Section";
+import { grid12, label } from "./styles";
 
-export function Timeline({ experience }: { experience: SiteContent["experience"] }) {
+type Props = { experience: SiteContent["experience"]; number: number };
+
+export function Timeline({ experience, number }: Props) {
   return (
-    <Section id="experience" label={experience.label} title={experience.title}>
-      <ol className="border-l border-rule">
+    <Section id="experience" number={number} label={experience.label} title={experience.title}>
+      <Reveal as="ol" className="border-b border-rule">
         {experience.items.map((item) => (
-          <li key={item.role} className={`relative pl-6 md:pl-8 ${item.compact ? "pb-8" : "pb-10"}`}>
-            <span aria-hidden="true" className="absolute -left-[5px] top-2.5 size-[9px] rounded-full bg-accent" />
-            <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-8">
-              <h3 className={item.compact ? "font-sans text-body font-semibold" : "text-h3"}>{item.role}</h3>
-              <p className="shrink-0 text-meta text-ink-3 md:text-right">{item.dates}</p>
+          <li key={item.role} data-reveal className={`${grid12} border-t border-rule py-8 md:py-10`}>
+            <p className="font-mono text-label uppercase text-ink-3 lg:col-span-3 lg:pt-1.5">{item.dates}</p>
+            <div className="mt-3 lg:col-span-9 lg:mt-0">
+              <h3 className={item.compact ? "font-sans text-body font-semibold tracking-normal" : "max-w-[30ch] text-h3"}>
+                {item.role}
+              </h3>
+              <p className={`mt-3 max-w-measure ${item.compact ? "text-meta" : ""}`}>{item.text}</p>
             </div>
-            <p className={`mt-2 max-w-measure ${item.compact ? "text-meta" : ""}`}>{item.text}</p>
           </li>
         ))}
-      </ol>
-      <div className="mt-4">
-        <p className={label}>{experience.educationLabel}</p>
-        <p className="mt-2 max-w-measure text-meta text-ink-2">{experience.education}</p>
-      </div>
+      </Reveal>
+      <Reveal className={`${grid12} mt-12 md:mt-16`}>
+        <p data-reveal className={`${label} lg:col-span-3 lg:pt-0.5`}>
+          {experience.educationLabel}
+        </p>
+        <div data-reveal className="mt-3 lg:col-span-9 lg:mt-0">
+          <p className="max-w-measure text-meta text-ink-2">{experience.education}</p>
+          <p className="mt-4 max-w-measure text-meta text-ink-2">{experience.certifications}</p>
+        </div>
+      </Reveal>
     </Section>
   );
 }
